@@ -1,0 +1,103 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "namaste", "hey", "start", "help"],
+      "responses": [
+        "नमस्ते! 🙏 'मोहल्ला की भरोसे की डायरी (आपका अपना Appu)' में आपका स्वागत है। आपको कौन सी सेवा चाहिए? (Plumber, Electrician, AC/Fridge, Mistri, Mobile, Gaadi Service, Painter, Furniture, Khana)"
+      ]
+    },
+    {
+      "tag": "plumber",
+      "patterns": [
+        "plumber",
+        "nal",
+        "pipe",
+        "paani",
+        "leakage",
+        "tanki",
+        "प्लम्बर"
+      ],
+      "responses": [
+        "प्लम्बर सेवा उपलब्ध है! 🔧 कृपया बुकिंग के लिए अपना नाम, पता और फोन नंबर लिखें (जैसे: Name: Rahul, Address: Civil Lines, Phone: 9876543210)।"
+      ]
+    },
+    {
+      "tag": "electrician",
+      "patterns": [
+        "electrician",
+        "bijli",
+        "light",
+        "fan",
+        "wiring",
+        "switch",
+        "बिजली"
+      ],
+      "responses": [
+        "बिजली का काम (Electrician) उपलब्ध है! 💡 बुकिंग के लिए अपना नाम, पता और फोन नंबर भेजें।"
+      ]
+    },
+    {
+      "tag": "appliance_repair",
+      "patterns": ["fridge", "ac", "cooling", "gas", "फ्रिज", "एसी"],
+      "responses": [
+        "फ्रिज और एसी रिपेयर सेवा 24/7 उपलब्ध है! ❄️ कृपया अपना नाम, पता और फोन नंबर भेजें ताकि टेक्नीशियन संपर्क कर सके।"
+      ]
+    },
+    {
+      "tag": "mistri_painter",
+      "patterns": [
+        "mistri",
+        "painter",
+        "paint",
+        "wall",
+        "deewar",
+        "मिस्त्री",
+        "पेन्टर"
+      ],
+      "responses": [
+        "मिस्त्री और पेन्टर का काम उपलब्ध है! 🎨 बुकिंग कन्फर्म करने के लिए अपना नाम, पता और फोन नंबर भेजें।"
+      ]
+    },
+    {
+      "tag": "mobile_vehicle",
+      "patterns": [
+        "mobile",
+        "phone",
+        "screen",
+        "gaadi",
+        "bike",
+        "car",
+        "service",
+        "मोबाइल",
+        "गाड़ी"
+      ],
+      "responses": [
+        "मोबाइल रिपेयर और गाड़ी सर्विस उपलब्ध है! 🛠️ कृपया अपना नाम, पता और फोन नंबर शेयर करें।"
+      ]
+    },
+    {
+      "tag": "furniture_catering",
+      "patterns": [
+        "furniture",
+        "lakdi",
+        "bed",
+        "khana",
+        "rasoiya",
+        "cook",
+        "फर्नीचर",
+        "खाना"
+      ],
+      "responses": [
+        "फर्नीचर और खाने/रसोइया की सेवा उपलब्ध है! 🪑🍲 बुकिंग के लिए अपना नाम, पता और फोन नंबर लिखें।"
+      ]
+    },
+    {
+      "tag": "contact",
+      "patterns": ["number", "call", "contact", "whatsapp", "appu"],
+      "responses": [
+        "आप सीधे Appu को कॉल या WhatsApp कर सकते हैं: +91 98XXX XXXXX (24/7 सेवा उपलब्ध)।"
+      ]
+    }
+  ]
+}

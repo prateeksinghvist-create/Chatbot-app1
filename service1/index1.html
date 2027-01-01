@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institution Support Chatbot</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .chat-container {
+            width: 420px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 85vh;
+        }
+        .chat-header {
+            background: #2563eb;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .bot-msg {
+            background: #e5e7eb;
+            color: #111827;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .user-msg {
+            background: #2563eb;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .contact-form {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .contact-form input {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        .contact-form button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .contact-form button:hover {
+            background: #15803d;
+        }
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #e5e7eb;
+            padding: 10px;
+            background: #fff;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+        }
+        .chat-input button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            margin-left: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .chat-input button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🎓 Academic Helpdesk Bot</div>
+    <div class="chat-box" id="chatBox">
+        <div class="message bot-msg">
+            नमस्ते! मैं NAD/ABC रजिस्ट्रेशन और मार्कशीट वेरिफिकेशन में आपकी मदद कर सकता हूँ। अपना सवाल पूछें:
+        </div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="यहाँ अपना सवाल लिखें..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">भेजें</button>
+    </div>
+</div>
+
+<script>
+    const API_BASE = "http://127.0.0.1:8000";
+    const chatBox = document.getElementById("chatBox");
+
+    function appendMessage(text, sender, isHTML = false) {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", sender === "user" ? "user-msg" : "bot-msg");
+        if (isHTML) {
+            msgDiv.innerHTML = text;
+        } else {
+            msgDiv.textContent = text;
+        }
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        appendMessage(message, "user");
+        input.value = "";
+
+        try {
+            const response = await fetch(`${API_BASE}/api/chat`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: message })
+            });
+            const data = await response.json();
+
+            appendMessage(data.reply, "bot");
+
+            // अगर सवाल NAD या Verification से जुड़ा है तो Contact खोजने का फॉर्म दिखाएँ
+            if (data.faq_id === "nad_registration" || data.faq_id === "marks_verification") {
+                showContactForm();
+            }
+        } catch (error) {
+            appendMessage("❌ सर्वर से कनेक्ट नहीं हो पा रहा है। सुनिश्चित करें कि FastAPI चल रहा है।", "bot");
+        }
+    }
+
+    function showContactForm() {
+        const formId = "form_" + Date.now();
+        const formHTML = `
+            <div><strong>संस्थान की जानकारी भरें:</strong></div>
+            <div class="contact-form" id="${formId}">
+                <input type="text" class="inst-name" placeholder="Institution Name (जैसे: XYZ College)">
+                <input type="text" class="inst-state" placeholder="State (जैसे: Delhi)">
+                <input type="text" class="inst-type" placeholder="Type (जैसे: Autonomous)">
+                <input type="text" class="inst-aishe" placeholder="AISHE Code (जैसे: U-123456)">
+                <button onclick="searchContact('${formId}')">संपर्क खोजें</button>
+            </div>
+        `;
+        appendMessage(formHTML, "bot", true);
+    }
+
+    async function searchContact(formId) {
+        const form = document.getElementById(formId);
+        const payload = {
+            institution_name: form.querySelector(".inst-name").value,
+            state: form.querySelector(".inst-state").value,
+            type: form.querySelector(".inst-type").value,
+            aishe_code: form.querySelector(".inst-aishe").value
+        };
+
+        try {
+            const response = await fetch(`${API_BASE}/api/find-contact`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                appendMessage("❌ इस जानकारी से जुड़ा कोई संपर्क नहीं मिला।", "bot");
+                return;
+            }
+
+            const result = await response.json();
+            const c = result.contact;
+            const contactHTML = `
+                ✅ <strong>अधिकारी का विवरण:</strong><br>
+                👤 <b>नाम:</b> ${c.contact_person}<br>
+                🏷️ <b>पद:</b> ${c.designation}<br>
+                📧 <b>ईमेल:</b> ${c.email}<br>
+                🏛️ <b>संस्थान:</b> ${c.institution_name} (${c.state})
+            `;
+            appendMessage(contactHTML, "bot", true);
+        } catch (error) {
+            appendMessage("❌ डेटा लाने में समस्या हुई।", "bot");
+        }
+    }
+</script>
+
+</body>
+</html>

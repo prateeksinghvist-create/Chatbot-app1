@@ -1,0 +1,42 @@
+{
+  "faqs": [
+    {
+      "id": "nad_registration",
+      "keywords": [
+        "nad",
+        "abc",
+        "registration",
+        "digital locker",
+        "digilocker"
+      ],
+      "question": "Who can help me with NAD or ABC registration?",
+      "response_template": "Please enter Institution Name, State, Type, and AISHE Code to find the correct contact."
+    },
+    {
+      "id": "marks_verification",
+      "keywords": ["marks", "grade", "transcript", "verification"],
+      "question": "Who verifies mark sheets or transcripts?",
+      "response_template": "Please share your institution details to find the official contact for verification."
+    }
+  ],
+  "contacts": [
+    {
+      "institution_name": "XYZ College",
+      "state": "Delhi",
+      "type": "Autonomous",
+      "aishe_code": "U-123456",
+      "contact_person": "Mr. Prakash Pandey",
+      "email": "abc@digitalindia.gov.in",
+      "designation": "State Nodal Officer"
+    },
+    {
+      "institution_name": "ABC University",
+      "state": "Maharashtra",
+      "type": "Affiliated",
+      "aishe_code": "U-654321",
+      "contact_person": "Dr. Neha Mehta",
+      "email": "neha@abcuniversity.edu.in",
+      "designation": "Registrar"
+    }
+  ]
+}
