@@ -24,7 +24,7 @@ BUSINESS_NAME = "Mohalla Ki Bharose Ki Diary"
 # Load intent dataset
 @st.cache_data
 def load_intents():
-    with open("intents.json", "r", encoding="utf-8") as f:
+    with open(INTENTS_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
 intents_data = load_intents()
@@ -44,7 +44,7 @@ def generate_upi_qr(upi_id, name, amount=0):
 # Load bookings from bookings.json
 def load_bookings():
     try:
-        with open("bookings.json", "r", encoding="utf-8") as f:
+        with open(BOOKINGS_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         return []
@@ -56,7 +56,7 @@ def save_booking(user_message):
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "details": user_message
     })
-    with open("bookings.json", "w", encoding="utf-8") as f:
+    with open(BOOKINGS_FILE, "w", encoding="utf-8") as f:
         json.dump(bookings, f, indent=4, ensure_ascii=False)
 
 # Bot response logic
