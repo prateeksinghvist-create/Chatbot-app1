@@ -22,7 +22,7 @@ BUSINESS_UPI_ID = "appuservices@upi"  # यहाँ अपनी असली U
 BUSINESS_NAME = "Mohalla Ki Bharose Ki Diary"
 
 # Load intent dataset
-@st.cache_data
+#@st.cache_data
 def load_intents():
     with open(INTENTS_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
