@@ -10,14 +10,9 @@ import json
 import os
 
 
-def load_intents():
-  # Ye line current file (appu2.py) ke folder ka path nikalegi
-  base_dir = os.path.dirname(os.path.abspath(__file__))
-  file_path = os.path.join(base_dir, "intents.json")
-
-  with open(file_path, "r", encoding="utf-8") as f:
-    return json.load(f)
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+INTENTS_FILE = os.path.join(BASE_DIR, "intents.json")
+BOOKINGS_FILE = os.path.join(BASE_DIR, "bookings.json")
 # Page configuration
 st.set_page_config(page_title="मोहल्ला की भरोसे की डायरी - Appu", page_icon="🛠️", layout="centered")
 
