@@ -98,6 +98,66 @@
       "responses": [
         "आप सीधे Appu को कॉल या WhatsApp कर सकते हैं: +91 98XXX XXXXX (24/7 सेवा उपलब्ध)।"
       ]
+    },
+  
+
+
+
+          {
+      "tag": "food_service",
+      "patterns": [
+        "food service",
+        "khana",
+        "cook",
+        "rasoiya",
+        "tiffin",
+        "catering",
+        "bhojan",
+        "खाना",
+        "रसोइया",
+        "टिफिन"
+      ],
+      "responses": [
+        "खाने और रसोइया (Cook / Tiffin / Catering) की सेवा उपलब्ध है! 🍲 कृपया बुकिंग के लिए अपना नाम, पूरा पता, कितने लोगों का खाना है और अपना 10 अंकों का मोबाइल नंबर लिखें।"
+      ]
+    },
+    {
+      "tag": "sell_property",
+      "patterns": [
+        "sell property",
+        "property bechna",
+        "makan bechna",
+        "plot bechna",
+        "zameen bechna",
+        "sell house",
+        "sell plot",
+        "प्रॉपर्टी बेचना",
+        "मकान बेचना",
+        "प्लॉट बेचना"
+      ],
+      "responses": [
+        "प्रॉपर्टी बेचने (Sell Property) की सेवा उपलब्ध है! 🏠 कृपया प्रॉपर्टी की लोकेशन (मोहल्ला/एरिया), साइज़/कीमत की जानकारी और अपना 10 अंकों का मोबाइल नंबर भेजें। हमारे प्रतिनिधि Appu जल्द आपसे संपर्क करेंगे।"
+      ]
+    },
+    {
+      "tag": "buy_property",
+      "patterns": [
+        "buy property",
+        "property kharidna",
+        "makan kharidna",
+        "plot kharidna",
+        "zameen kharidna",
+        "buy house",
+        "buy plot",
+        "rent",
+        "kiraye",
+        "प्रॉपर्टी खरीदना",
+        "मकान खरीदना",
+        "प्लॉट खरीदना"
+      ],
+      "responses": [
+        "प्रॉपर्टी खरीदने (Buy Property) की सेवा उपलब्ध है! 🏡 कृपया बताएं कि आपको किस एरिया में मकान/प्लॉट चाहिए, आपका बजट क्या है, और अपना 10 अंकों का मोबाइल नंबर लिखें।"
+      ]
     }
   ]
-}
+  }
